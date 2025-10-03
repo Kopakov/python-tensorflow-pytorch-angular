@@ -1,0 +1,32 @@
+{
+  "name": "ecommerce-ai-platform",
+  "version": "1.0.0",
+  "description": "AI-powered e-commerce platform with Angular frontend, Node.js backend, and Python ML services",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\" \"npm run ml-service\"",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm start",
+    "ml-service": "cd ml-service && python app.py",
+    "build": "cd client && npm run build",
+    "install-all": "npm install && cd server && npm install && cd ../client && npm install && cd ../ml-service && pip install -r requirements.txt",
+    "test": "cd client && npm test && cd ../server && npm test",
+    "lint": "cd client && npm run lint && cd ../server && npm run lint"
+  },
+  "keywords": [
+    "ecommerce",
+    "angular",
+    "nodejs",
+    "python",
+    "tensorflow",
+    "pytorch",
+    "ai",
+    "ml",
+    "aws"
+  ],
+  "author": "AI/ML Developer",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,0 +1,118 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background-color, #ffffff);
+  color: var(--text-color, #333333);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.main-content {
+  flex: 1;
+  padding-top: 80px; // Account for fixed header
+  min-height: calc(100vh - 160px); // Account for header and footer
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+  
+  &:hover {
+    opacity: 1;
+  }
+}
+
+// Dark theme support
+.dark-theme {
+  --background-color: #121212;
+  --text-color: #ffffff;
+  --surface-color: #1e1e1e;
+  --primary-color: #bb86fc;
+  --secondary-color: #03dac6;
+  --error-color: #cf6679;
+  --warning-color: #ffb74d;
+  --success-color: #4caf50;
+  --info-color: #2196f3;
+}
+
+// Light theme
+:root {
+  --background-color: #ffffff;
+  --text-color: #333333;
+  --surface-color: #f5f5f5;
+  --primary-color: #3f51b5;
+  --secondary-color: #ff4081;
+  --error-color: #f44336;
+  --warning-color: #ff9800;
+  --success-color: #4caf50;
+  --info-color: #2196f3;
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .main-content {
+    padding-top: 70px; // Smaller header on mobile
+  }
+  
+  .back-to-top {
+    bottom: 15px;
+    right: 15px;
+    transform: scale(0.9);
+  }
+}
+
+// Loading states
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+// Error states
+.error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  text-align: center;
+  color: var(--error-color);
+}
+
+// Accessibility
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// High contrast mode
+@media (prefers-contrast: high) {
+  :root {
+    --background-color: #ffffff;
+    --text-color: #000000;
+    --primary-color: #0000ff;
+    --secondary-color: #ff0000;
+  }
+}
+
+// Print styles
+@media print {
+  .back-to-top,
+  .chat-widget,
+  .header,
+  .footer {
+    display: none !important;
+  }
+  
+  .main-content {
+    padding-top: 0;
+  }
+}

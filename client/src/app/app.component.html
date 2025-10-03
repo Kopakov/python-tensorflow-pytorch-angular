@@ -1,0 +1,39 @@
+<!-- Main App Container -->
+<div class="app-container">
+  <!-- Header -->
+  <app-header></app-header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer -->
+  <app-footer></app-footer>
+
+  <!-- Loading Spinner -->
+  <ngx-spinner
+    bdColor="rgba(0,0,0,0.8)"
+    size="large"
+    color="#fff"
+    type="ball-scale-multiple">
+    <p style="color: white">Loading...</p>
+  </ngx-spinner>
+
+  <!-- Toast Notifications -->
+  <ngx-toastr></ngx-toastr>
+
+  <!-- Chat Widget -->
+  <app-chat-widget *ngIf="showChatWidget"></app-chat-widget>
+
+  <!-- Back to Top Button -->
+  <button 
+    class="back-to-top" 
+    *ngIf="showBackToTop"
+    (click)="scrollToTop()"
+    mat-fab
+    color="primary"
+    aria-label="Back to top">
+    <mat-icon>keyboard_arrow_up</mat-icon>
+  </button>
+</div>
